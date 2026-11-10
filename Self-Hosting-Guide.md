@@ -23,11 +23,16 @@ Before starting, ensure your server meets the following requirements:
 
 ## Quick Installation
 
-Run the interactive POSIX installer script:
+Download the release key, the installer and its signed checksum list, then run the installer only if the signature and checksum are good:
 
 ```sh
-curl -fsSLO https://cillhub.cillerian.org/download/server/install.sh
-sh install.sh
+# 1. the release key from this repository, the installer and its signed checksum list (https only)
+curl -fsSL --proto '=https' -o release-public-key.pem https://raw.githubusercontent.com/TCCiller/Cillhub/main/selfhost/release-public-key.pem
+for f in install.sh SHA256SUMS SHA256SUMS.sig; do curl -fsSLO --proto '=https' "https://cillhub.cillerian.org/download/server/$f"; done
+# 2. run nothing unless the signature and the installer's checksum are good
+openssl pkeyutl -verify -rawin -pubin -inkey release-public-key.pem -in SHA256SUMS -sigfile SHA256SUMS.sig \
+  && sha256sum -c --ignore-missing SHA256SUMS \
+  && sh install.sh       # asks for hostname, mode, voice backend, UDP port; --help lists all flags
 ```
 
 ### What the installer does:

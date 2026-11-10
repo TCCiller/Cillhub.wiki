@@ -6,9 +6,7 @@ The Cillhub Desktop client is a high-performance native application designed for
 
 ## Downloads
 
-Official desktop builds are published on the download mirror:
-* **Windows**: [Cillhub-Rust-Setup-2.2.1.exe](https://cillhub.cillerian.org/download/desktop/Cillhub-Rust-Setup-2.2.1.exe)
-* **Linux**: `.AppImage` and `.tar.gz` packages available on the download portal.
+The current desktop release is 3.0.1. Get the Windows installer, the Linux AppImage or the `.deb` package from the [download page](https://cillhub.cillerian.org/download/). Installed apps update themselves.
 
 ---
 
@@ -16,7 +14,6 @@ Official desktop builds are published on the download mirror:
 
 The desktop app is engineered with Rust and Tauri 2 to minimize memory footprint and provide instant startup:
 
-* **Lightweight Memory Usage**: Consumes significantly less RAM than standard Electron applications (~60-90 MB vs 300+ MB).
 * **Hardware Accelerated**: Leverages the system's native WebView2 on Windows and WebKitGTK on Linux.
 * **Auto-Approved Permissions**: Media permissions (microphone, webcam, screen capture, notifications) are pre-approved at the runtime level so users never see browser permission prompts.
 * **Windows Integration**:

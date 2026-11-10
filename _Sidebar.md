@@ -12,6 +12,6 @@
 ---
 
 ### External Links
-- [GitHub Repository](https://github.com/Mrciller/Cillhub)
+- [GitHub Repository](https://github.com/TCCiller/Cillhub)
 - [Cillhub Network Hub](https://cillhub.cillerian.org)
 - [Download Desktop Client](https://cillhub.cillerian.org/download/desktop/)
