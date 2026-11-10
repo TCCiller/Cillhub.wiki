@@ -93,6 +93,18 @@ sh install.sh --yes \
 
 ---
 
+## Address, email and captcha
+
+Since 7.10 these settings are in the web app under **Admin → Instance Settings**.
+
+* **Address**: the public address of your server, for example `https://chat.example.org`. It takes the place of `CILLCORD_PUBLIC_URL` from `.env`. Point the DNS record of the new name at your server before you save; the old address keeps working. Installs from before 7.10 run `install.sh` again first (it keeps your `.env` and data): that brings the new Caddyfile, and without it the bundled Caddy gets no certificate for the new name. Passkeys are tied to the address they were created on and only work there.
+* **Email (SMTP)**: server, port, encryption (STARTTLS, TLS or none), user name, password and sender, for example `Cillhub <no-reply@example.org>`. **Send test mail** sends a mail to your own account. "Forgot password?" appears on the login page once SMTP and an address are both set (the address from this page or `CILLCORD_PUBLIC_URL`).
+* **Captcha**: reCAPTCHA v2 with the checkbox. Create the keys for your domain at [google.com/recaptcha/admin](https://www.google.com/recaptcha/admin), then enter the site key and the secret key. The captcha is asked at sign-up and at password reset.
+
+The SMTP password and the secret key are not shown again after saving; leave the field empty to keep them, or use **Remove**.
+
+---
+
 ## Managing Your Node
 
 All management commands are run from the installation directory (default: `/opt/cillhub`):
